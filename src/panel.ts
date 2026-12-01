@@ -167,10 +167,21 @@ async function doQuote(deps: PanelDeps): Promise<PanelResult> {
   const freeTrialRaw = cfg?.free_trial
   const freeTrial =
     typeof freeTrialRaw === 'number' ? freeTrialRaw : Number((freeTrialRaw as any)?.tokens ?? 0)
+  // 各档位可调用的模型清单:站点返回 models 时直接用;没返回(旧版后台)就只带各档数量,面板退化为只显示个数
+  const models: Record<string, string[]> = {}
+  for (const [level, list] of Object.entries((cfg?.models ?? {}) as Record<string, unknown>)) {
+    if (Array.isArray(list)) models[level] = list.map((id) => String(id)).filter(Boolean)
+  }
+  const tierModels: Record<string, number> = {}
+  for (const [level, count] of Object.entries((cfg?.tier_models ?? {}) as Record<string, unknown>)) {
+    tierModels[level] = Number(count ?? 0)
+  }
   return {
     ok: true,
     packages,
     topups,
+    models,
+    tierModels,
     topupValidDays: Number(cfg?.topup_valid_days ?? 90),
     freeTrial,
   }

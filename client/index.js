@@ -206,10 +206,234 @@ window.__ModuleLoader__.load({
       ])
     }
 
+    // 兜底清单:站点没下发 models(后台还是旧版)时用它,正常情况下以站点返回为准
+    const TIER_MODELS_FALLBACK = {
+      entry: [
+        'deepseek/deepseek-v4-flash',
+        'deepseek/deepseek-v4-flash-20260731',
+        'bytedance/doubao-seed-2-1-turbo',
+        'doubao-seed-2.0-mini',
+        'doubao-seed-2.0-lite',
+        'x-ai/grok-4.3',
+        'x-ai/grok-4.2-reasoning',
+        'x-ai/grok-4.2-non-reasoning',
+        'x-ai/grok-4.2-fast-reasoning',
+        'x-ai/grok-4.2-fast-non-reasoning',
+        'x-ai/grok-4.1-fast',
+        'x-ai/grok-4.1-fast-reasoning',
+        'x-ai/grok-4.1-fast-non-reasoning',
+        'x-ai/grok-code-fast-1',
+        'openai/gpt-5.6-luna',
+        'openai/gpt-6-luna',
+        'openai/gpt-5.4-nano',
+        'openai/gpt-5-mini',
+        'openai/gpt-5-nano',
+        'gemini-2.5-flash',
+        'gemini-2.5-flash-lite',
+        'gemini-3.0-flash-preview',
+        'google/gemini-3.1-flash-lite',
+        'google/gemini-3.5-flash-lite',
+        'claude-4.5-haiku',
+        'anthropic/claude-haiku-5.5',
+        'z-ai/glm-5',
+      ],
+      pro: [
+        'deepseek/deepseek-v4-flash',
+        'deepseek/deepseek-v4-flash-20260731',
+        'bytedance/doubao-seed-2-1-turbo',
+        'doubao-seed-2.0-mini',
+        'doubao-seed-2.0-lite',
+        'x-ai/grok-4.3',
+        'x-ai/grok-4.2-reasoning',
+        'x-ai/grok-4.2-non-reasoning',
+        'x-ai/grok-4.2-fast-reasoning',
+        'x-ai/grok-4.2-fast-non-reasoning',
+        'x-ai/grok-4.1-fast',
+        'x-ai/grok-4.1-fast-reasoning',
+        'x-ai/grok-4.1-fast-non-reasoning',
+        'x-ai/grok-code-fast-1',
+        'openai/gpt-5.6-luna',
+        'openai/gpt-6-luna',
+        'openai/gpt-5.4-nano',
+        'openai/gpt-5-mini',
+        'openai/gpt-5-nano',
+        'gemini-2.5-flash',
+        'gemini-2.5-flash-lite',
+        'gemini-3.0-flash-preview',
+        'google/gemini-3.1-flash-lite',
+        'google/gemini-3.5-flash-lite',
+        'claude-4.5-haiku',
+        'anthropic/claude-haiku-5.5',
+        'z-ai/glm-5',
+        'openai/gpt-5',
+        'openai/gpt-5.2',
+        'openai/gpt-5.4',
+        'openai/gpt-5.4-mini',
+        'openai/gpt-5.6-terra',
+        'openai/gpt-6-sol',
+        'openai/gpt-6.1-sol',
+        'openai/gpt-6.1-terra',
+        'openai/gpt-6.2-sol',
+        'google/gemini-4-carbon',
+        'google/gemini-4-hydrogen',
+        'anthropic/claude-sonnet-5',
+        'claude-4.6-sonnet',
+        'anthropic/claude-sonnet-5.5',
+        'gemini-2.5-pro',
+        'google/gemini-3.5-flash',
+        'google/gemini-3.7-flash',
+        'google/gemini-4-argon',
+        'gemini-3.1-pro-preview',
+        'deepseek/deepseek-v4-pro',
+        'deepseek/deepseek-v4-pro-0813',
+        'bytedance/doubao-seed-2-1-pro',
+        'x-ai/grok-4.5',
+        'x-ai/grok-4.6',
+        'x-ai/grok-4.7',
+        'z-ai/glm-5.1',
+        'z-ai/glm-5.2',
+        'z-ai/glm-5.3',
+      ],
+      ultimate: [
+        'deepseek/deepseek-v4-flash',
+        'deepseek/deepseek-v4-flash-20260731',
+        'bytedance/doubao-seed-2-1-turbo',
+        'doubao-seed-2.0-mini',
+        'doubao-seed-2.0-lite',
+        'x-ai/grok-4.3',
+        'x-ai/grok-4.2-reasoning',
+        'x-ai/grok-4.2-non-reasoning',
+        'x-ai/grok-4.2-fast-reasoning',
+        'x-ai/grok-4.2-fast-non-reasoning',
+        'x-ai/grok-4.1-fast',
+        'x-ai/grok-4.1-fast-reasoning',
+        'x-ai/grok-4.1-fast-non-reasoning',
+        'x-ai/grok-code-fast-1',
+        'openai/gpt-5.6-luna',
+        'openai/gpt-6-luna',
+        'openai/gpt-5.4-nano',
+        'openai/gpt-5-mini',
+        'openai/gpt-5-nano',
+        'gemini-2.5-flash',
+        'gemini-2.5-flash-lite',
+        'gemini-3.0-flash-preview',
+        'google/gemini-3.1-flash-lite',
+        'google/gemini-3.5-flash-lite',
+        'claude-4.5-haiku',
+        'anthropic/claude-haiku-5.5',
+        'z-ai/glm-5',
+        'openai/gpt-5',
+        'openai/gpt-5.2',
+        'openai/gpt-5.4',
+        'openai/gpt-5.4-mini',
+        'openai/gpt-5.6-terra',
+        'openai/gpt-6-sol',
+        'openai/gpt-6.1-sol',
+        'openai/gpt-6.1-terra',
+        'openai/gpt-6.2-sol',
+        'google/gemini-4-carbon',
+        'google/gemini-4-hydrogen',
+        'anthropic/claude-sonnet-5',
+        'claude-4.6-sonnet',
+        'anthropic/claude-sonnet-5.5',
+        'gemini-2.5-pro',
+        'google/gemini-3.5-flash',
+        'google/gemini-3.7-flash',
+        'google/gemini-4-argon',
+        'gemini-3.1-pro-preview',
+        'deepseek/deepseek-v4-pro',
+        'deepseek/deepseek-v4-pro-0813',
+        'bytedance/doubao-seed-2-1-pro',
+        'x-ai/grok-4.5',
+        'x-ai/grok-4.6',
+        'x-ai/grok-4.7',
+        'z-ai/glm-5.1',
+        'z-ai/glm-5.2',
+        'z-ai/glm-5.3',
+        'openai/gpt-5.5',
+        'openai/gpt-5.6-sol',
+        'anthropic/claude-opus-5',
+        'anthropic/claude-opus-5.5',
+        'anthropic/claude-4.7-opus',
+        'anthropic/claude-4.8-opus',
+        'claude-4.6-opus',
+        'anthropic/claude-fable-5.2',
+        'openai/gpt-6.2-astra',
+      ],
+    }
+
+    // 档位卡片里的模型清单:卡片窄,名称先按厂商归类再去掉重复前缀(gpt-5.4-mini -> 5.4-mini)
+    const MODEL_VENDORS = [
+      { label: 'GPT', test: /^gpt-/, cut: /^gpt-/ },
+      { label: 'Claude', test: /^claude-/, cut: /^claude-/ },
+      { label: 'Gemini', test: /^gemini-/, cut: /^gemini-/ },
+      { label: 'DeepSeek', test: /^deepseek-/, cut: /^deepseek-/ },
+      { label: '豆包', test: /^doubao-/, cut: /^doubao-/ },
+      { label: 'Grok', test: /^grok-/, cut: /^grok-/ },
+      { label: 'GLM', test: /^glm-/, cut: /^glm-/ },
+    ]
+
+    function modelTail(id) {
+      const s = String(id || '')
+      const i = s.lastIndexOf('/')
+      return i >= 0 ? s.slice(i + 1) : s
+    }
+
+    function modelVendor(id) {
+      const tail = modelTail(id)
+      for (const v of MODEL_VENDORS) {
+        if (v.test.test(tail)) return v
+      }
+      return null
+    }
+
+    function modelShort(id) {
+      const tail = modelTail(id)
+      const v = modelVendor(id)
+      const cut = v ? tail.replace(v.cut, '') : tail
+      return cut || tail
+    }
+
+    function tierModelLines(list) {
+      const ids = (Array.isArray(list) ? list : []).map(String)
+      const lines = []
+      for (const v of MODEL_VENDORS) {
+        const hit = ids.filter((id) => {
+          const hitVendor = modelVendor(id)
+          return hitVendor && hitVendor.label === v.label
+        })
+        if (hit.length) lines.push({ label: v.label, text: hit.map(modelShort).join(', ') })
+      }
+      const rest = ids.filter((id) => !modelVendor(id))
+      if (rest.length) lines.push({ label: L('其他', 'Other'), text: rest.map(modelShort).join(', ') })
+      return lines
+    }
+
+    /**
+     * 档位下方的可用模型清单(10px 小字,按厂商分组)。
+     * 数据来自站点 /api/package_config 的 models 字段;站点还是旧版时只显示数量。
+     */
+    function TierModels(props) {
+      const ids = Array.isArray(props.list) ? props.list : []
+      const total = ids.length || Number(props.count || 0)
+      if (!total) return null
+      const lines = ids.length ? tierModelLines(ids) : []
+      return h('div', { style: { marginTop: 8, paddingTop: 8, borderTop: '1px solid ' + C.border, fontSize: 10, lineHeight: 1.5, color: C.sub } }, [
+        h('div', { key: 'cap', style: { color: C.faint } }, L('可用模型 ', 'Models ') + total + L(' 个', '')),
+      ].concat(lines.length
+        ? lines.map((ln) => h('div', { key: ln.label, style: { marginTop: 2, wordBreak: 'break-word' } }, [
+            h('span', { key: 'v', style: { color: C.faint } }, ln.label + ' '),
+            ln.text,
+          ]))
+        : [h('div', { key: 'only', style: { marginTop: 2, color: C.faint } }, L('明细以站点配置为准', 'Details follow the site config'))]))
+    }
+
     function RechargeCard(props) {
       const data = props.data || {}
       const packages = props.quote || {}
       const topupMap = props.topups || {}
+      const modelsMap = props.models || {}
+      const tierCounts = props.tierModels || {}
       const pickState = useState({ level: 'pro', period: 'month', pay_type: 'wechat' })
       const pick = pickState[0]
       const setPick = pickState[1]
@@ -278,7 +502,7 @@ window.__ModuleLoader__.load({
 
       return h('div', { style: S.card }, [
         h('div', { key: 'h', style: { fontSize: 13, fontWeight: 600, marginBottom: 10, color: C.text } }, L('开通 / 续费会员', 'Membership')),
-        h('div', { key: 'lv', style: Object.assign({}, S.row, { flexWrap: 'wrap' }) }, levels.map((k) => {
+        h('div', { key: 'lv', style: Object.assign({}, S.row, { flexWrap: 'wrap', alignItems: 'stretch' }) }, levels.map((k) => {
           const p = packages[k] || {}
           const on = pick.level === k
           return h('div', {
@@ -290,6 +514,7 @@ window.__ModuleLoader__.load({
           }, [
             h('div', { key: 'n', style: { fontSize: 13, fontWeight: 600 } }, p.display_name || k),
             h('div', { key: 'p', style: { fontSize: 12, color: C.sub, marginTop: 4 } }, '¥' + (p.month_price || 0) + L(' / 月', ' / mo')),
+            h(TierModels, { key: 'models', list: modelsMap[k] && modelsMap[k].length ? modelsMap[k] : TIER_MODELS_FALLBACK[k], count: tierCounts[k] }),
           ])
         })),
         h('div', { key: 'per', style: Object.assign({}, S.row, { marginTop: 10 }) }, [
@@ -353,6 +578,12 @@ window.__ModuleLoader__.load({
       const tq = useState({})
       const topups = tq[0]
       const setTopups = tq[1]
+      const mq = useState({})
+      const models = mq[0]
+      const setModels = mq[1]
+      const tc = useState({})
+      const tierCounts = tc[0]
+      const setTierCounts = tc[1]
       const msgState = useState('')
       const msg = msgState[0]
       const setMsg = msgState[1]
@@ -379,6 +610,8 @@ window.__ModuleLoader__.load({
           if (r.ok) {
             setQuote(r.packages || null)
             setTopups(r.topups || {})
+            setModels(r.models || {})
+            setTierCounts(r.tierModels || {})
           }
         } catch (e) {
           // 价格读取失败时前端用空表,充值区按钮会禁用
@@ -408,7 +641,7 @@ window.__ModuleLoader__.load({
 
       return h('div', { style: S.wrap }, header.concat([
         h(AccountCard, { key: 'acct', data: state, onRefresh: loadStatus, onLogout: async () => { await call('logout'); await loadStatus() } }),
-        h(RechargeCard, { key: 'pay', data: state, quote: quote, topups: topups, onRefresh: loadStatus }),
+        h(RechargeCard, { key: 'pay', data: state, quote: quote, topups: topups, models: models, tierModels: tierCounts, onRefresh: loadStatus }),
         h(Notice, { key: 'm', text: msg, kind: 'error' }),
       ]))
     }
