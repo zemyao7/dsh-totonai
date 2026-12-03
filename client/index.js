@@ -409,23 +409,33 @@ window.__ModuleLoader__.load({
       return lines
     }
 
+    /** 档位简介:只列代表模型和包含关系,不把全部模型铺出来 */
+    const TIER_BRIEF = {
+      entry: { zh: 'GPT 6-luna, Claude-haiku-5.5, Gemini 3.5-flash-lite, DeepSeek v4-flash 等 27 个模型', en: 'GPT 6-luna, Claude-haiku-5.5, Gemini 3.5-flash-lite, DeepSeek v4-flash, 27 models' },
+      pro: { zh: 'GPT 6-sol, 6.1-sol, 6.1-terra, 6.2-sol, Claude-sonnet-5.5, Gemini-4-carbon + GO 27 个模型,共 55 个模型', en: 'GPT 6-sol, 6.1-sol, 6.1-terra, 6.2-sol, Claude-sonnet-5.5, Gemini-4-carbon + GO 27, 55 total' },
+      ultimate: { zh: 'GPT 6.2-astra, Claude-fable-5.2, 4.8-opus + PLUS 55 个模型,共 64 个模型', en: 'GPT 6.2-astra, Claude-fable-5.2, 4.8-opus + PLUS 55, 64 total' },
+    }
+
     /**
-     * 档位下方的可用模型清单(10px 小字,按厂商分组)。
-     * 数据来自站点 /api/package_config 的 models 字段;站点还是旧版时只显示数量。
+     * 档位下方的简介(10px 小字):代表模型 + 档位包含关系。
+     * 站点未返回清单时退化为分组明细;再没有就只显示数量。
      */
     function TierModels(props) {
       const ids = Array.isArray(props.list) ? props.list : []
       const total = ids.length || Number(props.count || 0)
       if (!total) return null
+      const brief = TIER_BRIEF[props.level]
       const lines = ids.length ? tierModelLines(ids) : []
       return h('div', { style: { marginTop: 8, paddingTop: 8, borderTop: '1px solid ' + C.border, fontSize: 10, lineHeight: 1.5, color: C.sub } }, [
         h('div', { key: 'cap', style: { color: C.faint } }, L('可用模型 ', 'Models ') + total + L(' 个', '')),
-      ].concat(lines.length
-        ? lines.map((ln) => h('div', { key: ln.label, style: { marginTop: 2, wordBreak: 'break-word' } }, [
-            h('span', { key: 'v', style: { color: C.faint } }, ln.label + ' '),
-            ln.text,
-          ]))
-        : [h('div', { key: 'only', style: { marginTop: 2, color: C.faint } }, L('明细以站点配置为准', 'Details follow the site config'))]))
+      ].concat(brief
+        ? [h('div', { key: 'brief', style: { marginTop: 2, wordBreak: 'break-word' } }, L(brief.zh, brief.en))]
+        : lines.length
+          ? lines.map((ln) => h('div', { key: ln.label, style: { marginTop: 2, wordBreak: 'break-word' } }, [
+              h('span', { key: 'v', style: { color: C.faint } }, ln.label + ' '),
+              ln.text,
+            ]))
+          : [h('div', { key: 'only', style: { marginTop: 2, color: C.faint } }, L('明细以站点配置为准', 'Details follow the site config'))]))
     }
 
     function RechargeCard(props) {
@@ -514,7 +524,7 @@ window.__ModuleLoader__.load({
           }, [
             h('div', { key: 'n', style: { fontSize: 13, fontWeight: 600 } }, p.display_name || k),
             h('div', { key: 'p', style: { fontSize: 12, color: C.sub, marginTop: 4 } }, '¥' + (p.month_price || 0) + L(' / 月', ' / mo')),
-            h(TierModels, { key: 'models', list: modelsMap[k] && modelsMap[k].length ? modelsMap[k] : TIER_MODELS_FALLBACK[k], count: tierCounts[k] }),
+            h(TierModels, { key: 'models', level: k, list: modelsMap[k] && modelsMap[k].length ? modelsMap[k] : TIER_MODELS_FALLBACK[k], count: tierCounts[k] }),
           ])
         })),
         h('div', { key: 'per', style: Object.assign({}, S.row, { marginTop: 10 }) }, [
