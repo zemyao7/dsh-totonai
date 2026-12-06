@@ -411,9 +411,9 @@ window.__ModuleLoader__.load({
 
     /** 档位简介:只列代表模型和包含关系,不把全部模型铺出来 */
     const TIER_BRIEF = {
-      entry: { zh: 'GPT 6-luna, Claude-haiku-5.5, Gemini 3.5-flash-lite, DeepSeek v4-flash 等 27 个模型。', en: 'GPT 6-luna, Claude-haiku-5.5, Gemini 3.5-flash-lite, DeepSeek v4-flash, 27 models' },
-      pro: { zh: 'GPT 6-sol, 6.1-sol, 6.1-terra, 6.2-sol, Claude-sonnet-5.5, Gemini-4-carbon + GO 27 个模型,共 55 个模型。', en: 'GPT 6-sol, 6.1-sol, 6.1-terra, 6.2-sol, Claude-sonnet-5.5, Gemini-4-carbon + GO 27, 55 total' },
-      ultimate: { zh: 'GPT 6.2-astra, Claude-fable-5.2, 4.8-opus + PLUS 55 个模型,共 64 个模型。', en: 'GPT 6.2-astra, Claude-fable-5.2, 4.8-opus + PLUS 55, 64 total' },
+      entry: { zh: 'GPT 6-luna, Claude-haiku-5.5, Gemini 3.5-flash-lite, DeepSeek v4-flash 等 27 个模型', en: 'GPT 6-luna, Claude-haiku-5.5, Gemini 3.5-flash-lite, DeepSeek v4-flash, 27 models' },
+      pro: { zh: 'GPT 6-sol, 6.1-sol, 6.1-terra, 6.2-sol, Claude-sonnet-5.5, Gemini-4-carbon + GO 27 个模型,共 55 个模型', en: 'GPT 6-sol, 6.1-sol, 6.1-terra, 6.2-sol, Claude-sonnet-5.5, Gemini-4-carbon + GO 27, 55 total' },
+      ultimate: { zh: 'GPT 6.2-astra, Claude-fable-5.2, 4.8-opus + PLUS 55 个模型,共 64 个模型', en: 'GPT 6.2-astra, Claude-fable-5.2, 4.8-opus + PLUS 55, 64 total' },
     }
 
     /**
