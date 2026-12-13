@@ -448,6 +448,7 @@ export function createPayTools(deps: PayToolDeps) {
     name: 'totonai_pay_status',
     description:
       '查询当前 ToTonAI 账号的会员状态:套餐周期额度、自然月统计、加油包余额及是否已开通。' +
+      '计价按官方标价 9 折。' +
       '用户付款后想确认是否开通,或想知道剩余额度时调用。',
     parameters: {},
     output: {
@@ -500,6 +501,7 @@ export function createPayTools(deps: PayToolDeps) {
               `账号 ${value.username ?? ''} 已开通 ${value.display_name ?? value.level ?? ''}。`,
               `当前套餐额度 ${formatTokens(Number(value.token_quota ?? quota))},本周期已用 ${formatTokens(Number(value.used_token ?? 0))};自然月统计已用 ${formatTokens(Number(value.monthly_used ?? value.used_token_month ?? 0))};含加油包可用抵扣额度约 ${formatTokens(remain)}。`,
               '套餐额度按开通/重置周期恢复（后端周期为 30 天），不是自然月月初统一清零；抵扣额度按模型输入/输出 Token 系数换算。',
+              '计价口径：官方标价 9 折（官方美元价按汇率折成人民币后打 9 折，比去官方直充约便宜 10%）；输入/输出分别计费，缓存命中按约 10% 计。',
               Number(value.overflow_used ?? 0) > 0 ? `历史并发超额记录 ${formatTokens(Number(value.overflow_used))} 抵扣额度。` : '',
               bonus > 0
                 ? `加油包余额 ${formatTokens(bonus)} 抵扣额度${bonusDays > 0 ? `(${bonusDays} 天后到期)` : ''},套餐额度用完时自动接着扣。`

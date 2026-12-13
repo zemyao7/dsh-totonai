@@ -165,6 +165,11 @@ window.__ModuleLoader__.load({
       } else if (!d.active) {
         lines.push(h('div', { key: 'q1' }, L('暂无可用额度,充值后开始计费。', 'No credit yet — recharge to start.')))
       }
+      if (total > 0 || Number(q.bonus || 0) > 0) {
+        lines.push(h('div', { key: 'q-price', style: { marginTop: 2, fontSize: 12, color: C.sub } },
+          L('计价:官方标价 9 折(官方美元价按汇率折成人民币后打 9 折,比官方直充约便宜 10%);输入/输出分别折算,缓存命中按约 10% 计,超长上下文(>272k)部分模型整档 ×2。',
+            'Pricing: 90% of official list price (~10% cheaper than paying official directly). Credit is metered per input/output token; cache hits cost ~10%; prompts over 272k bill at 2x on some models.')))
+      }
       if (Number(q.overdrawn || 0) > 0) {
         lines.push(h('div', { key: 'q-overdrawn', style: { marginTop: 2, color: C.warn } }, L('检测到少量并发超额用量: ', 'Concurrent overage detected: ') + fmtTok(q.overdrawn) + L(' 抵扣额度，已停止后续请求。', ' credits. Further requests are blocked.')))
       }
