@@ -88,7 +88,7 @@ async function doStatus(deps: PanelDeps): Promise<PanelResult> {
     loggedIn: true,
     username: String(info.username ?? deps.tokenStore.currentUser),
     level,
-    displayName: level === 'free' ? (quotaTotal > 0 ? '免费档' : '未开通') : TIER_NAMES[level] ?? level,
+    displayName: level === 'free' ? '未开通' : TIER_NAMES[level] ?? level,
     active,
     allowed,
     isFree: level === 'free',

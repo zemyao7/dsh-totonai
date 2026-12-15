@@ -202,7 +202,7 @@ window.__ModuleLoader__.load({
           ? h('div', { key: 'kv', style: Object.assign({}, S.kv, { marginTop: 8 }) }, d.allowed === -1
               ? L('当前档位可用全部模型。', 'All models available on your plan.')
               : L('当前档位可用 ', 'Models available: ') + (d.allowed || 0) + L(' 个模型;模型选择器里能看到全部模型,标了「需升级」的就是当前档位调不了的,升级后即可解锁。', ' — locked ones are marked "需升级" in the picker.'))
-          : h('div', { key: 'kv', style: Object.assign({}, S.kv, { marginTop: 8 }) }, L('当前是免费档:可用 10 个免费模型,不含抵扣额度。', 'Free tier: 10 free models, no credit included.')),
+          : h('div', { key: 'kv', style: Object.assign({}, S.kv, { marginTop: 8 }) }, L('当前未开通:注册后默认不能调用模型,在站点购买套餐后即可使用。', 'Not activated — subscribe on the site to unlock models.')),
         h('div', { key: 'quota', style: Object.assign({}, S.kv, { marginTop: 6 }) }, quotaLines(d)),
         h('div', { key: 'act', style: { marginTop: 10, display: 'flex', gap: 8 } }, [
           h('button', { key: 'r', type: 'button', style: S.btn, disabled: refreshing, onClick: async () => { setRefreshing(true); try { await props.onRefresh() } finally { setRefreshing(false) } } }, refreshing ? L('刷新中…', 'Refreshing…') : L('刷新状态', 'Refresh')),

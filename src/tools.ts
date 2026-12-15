@@ -106,7 +106,7 @@ export function createPayTools(deps: PayToolDeps) {
     name: 'totonai_register',
     description:
       '在 ToTonAI 站点注册新账号,直接在当前对话里完成,不需要打开网页。' +
-      '注册后为免费档,暂不能调用模型,需要充值开通会员;之后把账号密码填进插件配置即可使用。' +
+      '注册后默认未开通,不能调用模型,需要在站点购买套餐;开通后把账号密码填进插件配置即可使用。' +
       '用户说"注册一个账号""帮我开个号"时调用。',
     parameters: {
       username: {
@@ -138,7 +138,7 @@ export function createPayTools(deps: PayToolDeps) {
         }
         return textBlock(
           [
-            `账号 ${value.username} 注册成功(免费档,暂时还不能调用模型)。`,
+            `账号 ${value.username} 注册成功(未开通,暂时还不能调用模型)。`,
             '',
             '下一步:打开 DSH 设置 → 插件 → llm-totonai,把这个账号和刚设的密码填进去,重启后就能选模型。',
             '要开通会员,对我说"帮我充值 Go 月卡",我会给你收款码和应付金额。',
@@ -489,9 +489,9 @@ export function createPayTools(deps: PayToolDeps) {
         if (value.is_free && quota > 0) {
           return textBlock(
             [
-              `账号 ${value.username ?? ''} 当前是免费档,可用 10 个免费模型。`,
+              `账号 ${value.username ?? ''} 当前未开通套餐。`,
               `可用抵扣额度 ${formatTokens(quota)},已用 ${formatTokens(used)},剩余约 ${formatTokens(remain)}。`,
-              '额度是一次性的,用完为止不按月重置;想解锁全部模型请开通包月。',
+              '额度用完为止不按月重置;想调用全部模型请在站点购买套餐。',
             ].join('\n'),
           )
         }
@@ -529,7 +529,7 @@ export function createPayTools(deps: PayToolDeps) {
           active: level !== 'free' && quota > 0,
           username: String(data?.username ?? ''),
           level,
-          display_name: level === 'free' ? (quota > 0 ? '免费档' : '未开通') : FALLBACK_TIERS[level]?.display_name ?? level,
+          display_name: level === 'free' ? '未开通' : FALLBACK_TIERS[level]?.display_name ?? level,
           token_quota: quota,
           used_token: Number(data?.used_token ?? 0),
           used_token_month: Number(data?.used_token_month ?? 0),
