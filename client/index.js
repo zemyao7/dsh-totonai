@@ -156,7 +156,7 @@ window.__ModuleLoader__.load({
       if (total > 0) {
         lines.push(
           h('div', { key: 'q1' },
-            (d.isFree ? L('免费体验抵扣额度: ', 'Trial credit: ') : L('本周期抵扣额度: ', 'Current-cycle credit: ')) +
+            (d.isFree ? L('抵扣额度: ', 'Credit: ') : L('本周期抵扣额度: ', 'Current-cycle credit: ')) +
             L('已用 ', 'used ') + fmtTok(used) + ' / ' + fmtTok(total) +
             (d.isFree ? '' : L('（自然月统计 ', ' (calendar month ') + fmtTok(monthlyUsed) + L('）', ')')) +
             L(' 抵扣额度,剩 ', ' credit, left ') + fmtTok(remain) + ' 抵扣额度' +
@@ -202,7 +202,7 @@ window.__ModuleLoader__.load({
           ? h('div', { key: 'kv', style: Object.assign({}, S.kv, { marginTop: 8 }) }, d.allowed === -1
               ? L('当前档位可用全部模型。', 'All models available on your plan.')
               : L('当前档位可用 ', 'Models available: ') + (d.allowed || 0) + L(' 个模型;模型选择器里能看到全部模型,标了「需升级」的就是当前档位调不了的,升级后即可解锁。', ' — locked ones are marked "需升级" in the picker.'))
-          : h('div', { key: 'kv', style: Object.assign({}, S.kv, { marginTop: 8 }) }, L('当前是免费档:可用 10 个免费模型。体验额度以站点当前活动为准,领取后一次性用完为止(不按月重置)。', 'Free tier: 10 free models. Trial credit, when offered, is a one-off balance that does not reset monthly.')),
+          : h('div', { key: 'kv', style: Object.assign({}, S.kv, { marginTop: 8 }) }, L('当前是免费档:可用 10 个免费模型,不含抵扣额度。', 'Free tier: 10 free models, no credit included.')),
         h('div', { key: 'quota', style: Object.assign({}, S.kv, { marginTop: 6 }) }, quotaLines(d)),
         h('div', { key: 'act', style: { marginTop: 10, display: 'flex', gap: 8 } }, [
           h('button', { key: 'r', type: 'button', style: S.btn, disabled: refreshing, onClick: async () => { setRefreshing(true); try { await props.onRefresh() } finally { setRefreshing(false) } } }, refreshing ? L('刷新中…', 'Refreshing…') : L('刷新状态', 'Refresh')),

@@ -490,8 +490,8 @@ export function createPayTools(deps: PayToolDeps) {
           return textBlock(
             [
               `账号 ${value.username ?? ''} 当前是免费档,可用 10 个免费模型。`,
-              `免费体验抵扣额度 ${formatTokens(quota)},已用 ${formatTokens(used)},剩余约 ${formatTokens(remain)}。`,
-              '免费额度是一次性的,用完为止不按月重置;想解锁全部模型请开通包月。',
+              `可用抵扣额度 ${formatTokens(quota)},已用 ${formatTokens(used)},剩余约 ${formatTokens(remain)}。`,
+              '额度是一次性的,用完为止不按月重置;想解锁全部模型请开通包月。',
             ].join('\n'),
           )
         }
@@ -511,7 +511,7 @@ export function createPayTools(deps: PayToolDeps) {
         }
         return textBlock(
           [
-            `账号 ${value.username ?? ''} 当前未开通会员,也没有免费体验额度。`,
+            `账号 ${value.username ?? ''} 当前未开通会员,也没有可用抵扣额度。`,
             '如果刚付款并已申报,请等站长核对,一般 5 分钟内开通后再查一次。',
             '如果还没付款,说"我要充值"即可生成收款码订单。',
           ].join('\n'),
@@ -529,7 +529,7 @@ export function createPayTools(deps: PayToolDeps) {
           active: level !== 'free' && quota > 0,
           username: String(data?.username ?? ''),
           level,
-          display_name: level === 'free' ? (quota > 0 ? '免费体验' : '未开通') : FALLBACK_TIERS[level]?.display_name ?? level,
+          display_name: level === 'free' ? (quota > 0 ? '免费档' : '未开通') : FALLBACK_TIERS[level]?.display_name ?? level,
           token_quota: quota,
           used_token: Number(data?.used_token ?? 0),
           used_token_month: Number(data?.used_token_month ?? 0),

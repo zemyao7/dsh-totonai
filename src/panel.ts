@@ -88,7 +88,7 @@ async function doStatus(deps: PanelDeps): Promise<PanelResult> {
     loggedIn: true,
     username: String(info.username ?? deps.tokenStore.currentUser),
     level,
-    displayName: level === 'free' ? (quotaTotal > 0 ? '免费体验' : '未开通') : TIER_NAMES[level] ?? level,
+    displayName: level === 'free' ? (quotaTotal > 0 ? '免费档' : '未开通') : TIER_NAMES[level] ?? level,
     active,
     allowed,
     isFree: level === 'free',
@@ -163,7 +163,7 @@ async function doQuote(deps: PanelDeps): Promise<PanelResult> {
       tokens: Number(info?.tokens ?? 0),
     }
   }
-  // 免费体验额度:站点下发的是对象 { tokens, models },老版本可能是纯数字,两种都认
+  // 站点可选下发 free_trial 额度:对象 { tokens, models } 或纯数字,两种都认
   const freeTrialRaw = cfg?.free_trial
   const freeTrial =
     typeof freeTrialRaw === 'number' ? freeTrialRaw : Number((freeTrialRaw as any)?.tokens ?? 0)
