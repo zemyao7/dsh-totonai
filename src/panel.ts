@@ -108,7 +108,7 @@ async function doStatus(deps: PanelDeps): Promise<PanelResult> {
     },
     baseURL: deps.baseURL,
     proxy: proxy.active ? proxy.url : '',
-    // 线路:账号级开关,网页侧边栏与第三方客户端共用同一份;ratio 用于面板把"贵价口径"讲清
+    // 线路:账号级开关,网页侧边栏与第三方客户端共用同一份
     line: String(info.line ?? 'eco') === 'full' ? 'full' : 'eco',
     lineLabel: String(info.line_label ?? LINE_NAMES[String(info.line ?? 'eco')] ?? '省钱线路'),
     lineRatioGpt: Number(info.line_ratio_gpt ?? 0),
@@ -218,7 +218,7 @@ async function doClaim(deps: PanelDeps, body: any): Promise<PanelResult> {
 
 /**
  * 火力全开开关:开关存账号上(/api/set_line),所以网页端、DSH、其他第三方客户端共用同一份设置。
- * 打开=走正价资源,额度按贵价口径扣;关掉=省钱线路,按现价计费。
+ * 打开=火力全开,token 消耗更高;关掉=省钱线路,按现价计费。
  */
 async function doSetLine(deps: PanelDeps, body: any): Promise<PanelResult> {
   const want = String(body?.line ?? '').toLowerCase() === 'full' ? 'full' : 'eco'

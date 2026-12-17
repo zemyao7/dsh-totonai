@@ -212,7 +212,7 @@ window.__ModuleLoader__.load({
     }
 
     /**
-     * 线路卡片:火力全开(正价资源) / 省钱线路(现价计费)。
+     * 线路卡片:火力全开 / 省钱线路。
      * 开关是账号级的(/api/set_line),网页端侧边栏、DSH、其它第三方客户端共用同一份设置,
      * 所以这里改完,DSH 里直接发消息就生效,不需要重启或改模型配置。
      */
@@ -226,19 +226,13 @@ window.__ModuleLoader__.load({
       const msgState = useState({ text: '', kind: 'warn' })
       const msg = msgState[0]
       const setMsg = msgState[1]
-      const rGpt = Number(d.lineRatioGpt || 0)
-      const rOther = Number(d.lineRatioOther || 0)
-      const ratio = rGpt > 0 && rOther > 0
-        ? L('GPT 系约 ' + rGpt.toFixed(2) + ' 倍、其他约 ' + rOther.toFixed(2) + ' 倍额度',
-            'about ' + rGpt.toFixed(2) + '× for GPT models and ' + rOther.toFixed(2) + '× for others')
-        : L('额度按贵价口径扣', 'credit is charged at the higher rate')
       const toggle = async () => {
         if (busy) return
         const target = on ? 'eco' : 'full'
         if (target === 'full') {
           const go = window.confirm(L(
-            '打开「火力全开」后,请求改走正价资源,额度' + ratio + '。\n\n开关保存在你的账号上,网页端和其它客户端同步生效。是否打开?',
-            'Turning on Fire mode routes requests to standard resources and charges ' + ratio + '.\n\nThe switch is stored on your account and applies to every client. Continue?'))
+            '打开「火力全开」后,模型跑得更猛,token 消耗也会变多。\n\n开关保存在你的账号上,网页端和其它客户端同步生效。是否打开?',
+            'Turning on Fire mode makes models work harder and burns more tokens.\n\nThe switch is stored on your account and applies to every client. Continue?'))
           if (!go) return
         }
         setBusy(true)
@@ -249,7 +243,7 @@ window.__ModuleLoader__.load({
             setMsg({ text: r.msg || L('切换失败', 'Failed'), kind: 'error' })
             return
           }
-          setMsg({ text: target === 'full' ? L('已打开火力全开,下一条消息就按正价资源计费。', 'Fire mode is on.') : L('已切回省钱线路,按现价计费。', 'Back to saver mode.'), kind: 'ok' })
+          setMsg({ text: target === 'full' ? L('已打开火力全开,下一条消息就猛猛干活。', 'Fire mode is on.') : L('已切回省钱线路,按现价计费。', 'Back to saver mode.'), kind: 'ok' })
           await props.onRefresh()
         } catch (e) {
           setMsg({ text: String((e && e.message) || e), kind: 'error' })
@@ -261,7 +255,7 @@ window.__ModuleLoader__.load({
         h('div', { key: 'hd', style: S.row }, [
           h('div', { key: 't', style: { fontSize: 13, fontWeight: 600, color: C.text } }, L('火力全开', 'Fire mode')),
           h('div', { key: 'st', style: { fontSize: 12, padding: '2px 8px', borderRadius: 999, border: '1px solid ' + C.border, color: on ? C.warn : C.sub } },
-            on ? L('开 · 正价资源', 'On · standard') : L('关 · 省钱线路', 'Off · saver')),
+            on ? L('开', 'On') : L('关', 'Off')),
           h('button', {
             key: 'b',
             type: 'button',
@@ -272,7 +266,7 @@ window.__ModuleLoader__.load({
         ]),
         h('div', { key: 'd', style: { fontSize: 12, color: C.sub, marginTop: 8, lineHeight: 1.7 } },
           on
-            ? L('当前走正价资源,额度' + ratio + '。想省额度就切回省钱线路。', 'Currently on standard resources: ' + ratio + '.')
+            ? L('当前火力全开,token 消耗更高。想省额度就切回省钱线路。', 'Fire mode is on: tokens burn faster.')
             : L('当前是省钱线路,按现价计费。少数型号只在火力全开线路提供,调用时会被拦下并提示你打开。', 'On saver mode: current pricing. A few models are only served on Fire mode and will ask you to turn it on.')),
         h(Notice, { key: 'm', text: msg.text, kind: msg.kind }),
       ])
