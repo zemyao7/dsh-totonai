@@ -211,6 +211,73 @@ window.__ModuleLoader__.load({
       ])
     }
 
+    /**
+     * 线路卡片:火力全开(正价资源) / 省钱线路(现价计费)。
+     * 开关是账号级的(/api/set_line),网页端侧边栏、DSH、其它第三方客户端共用同一份设置,
+     * 所以这里改完,DSH 里直接发消息就生效,不需要重启或改模型配置。
+     */
+    function LineCard(props) {
+      const d = props.data || {}
+      const line = String(d.line || 'eco') === 'full' ? 'full' : 'eco'
+      const on = line === 'full'
+      const busyState = useState(false)
+      const busy = busyState[0]
+      const setBusy = busyState[1]
+      const msgState = useState({ text: '', kind: 'warn' })
+      const msg = msgState[0]
+      const setMsg = msgState[1]
+      const rGpt = Number(d.lineRatioGpt || 0)
+      const rOther = Number(d.lineRatioOther || 0)
+      const ratio = rGpt > 0 && rOther > 0
+        ? L('GPT 系约 ' + rGpt.toFixed(2) + ' 倍、其他约 ' + rOther.toFixed(2) + ' 倍额度',
+            'about ' + rGpt.toFixed(2) + '× for GPT models and ' + rOther.toFixed(2) + '× for others')
+        : L('额度按贵价口径扣', 'credit is charged at the higher rate')
+      const toggle = async () => {
+        if (busy) return
+        const target = on ? 'eco' : 'full'
+        if (target === 'full') {
+          const go = window.confirm(L(
+            '打开「火力全开」后,请求改走正价资源,额度' + ratio + '。\n\n开关保存在你的账号上,网页端和其它客户端同步生效。是否打开?',
+            'Turning on Fire mode routes requests to standard resources and charges ' + ratio + '.\n\nThe switch is stored on your account and applies to every client. Continue?'))
+          if (!go) return
+        }
+        setBusy(true)
+        setMsg({ text: '', kind: 'warn' })
+        try {
+          const r = await call('setLine', { line: target })
+          if (!r.ok) {
+            setMsg({ text: r.msg || L('切换失败', 'Failed'), kind: 'error' })
+            return
+          }
+          setMsg({ text: target === 'full' ? L('已打开火力全开,下一条消息就按正价资源计费。', 'Fire mode is on.') : L('已切回省钱线路,按现价计费。', 'Back to saver mode.'), kind: 'ok' })
+          await props.onRefresh()
+        } catch (e) {
+          setMsg({ text: String((e && e.message) || e), kind: 'error' })
+        } finally {
+          setBusy(false)
+        }
+      }
+      return h('div', { style: S.card }, [
+        h('div', { key: 'hd', style: S.row }, [
+          h('div', { key: 't', style: { fontSize: 13, fontWeight: 600, color: C.text } }, L('火力全开', 'Fire mode')),
+          h('div', { key: 'st', style: { fontSize: 12, padding: '2px 8px', borderRadius: 999, border: '1px solid ' + C.border, color: on ? C.warn : C.sub } },
+            on ? L('开 · 正价资源', 'On · standard') : L('关 · 省钱线路', 'Off · saver')),
+          h('button', {
+            key: 'b',
+            type: 'button',
+            style: busy ? Object.assign({}, on ? S.btn : S.btnPrimary, { opacity: 0.6 }) : on ? S.btn : S.btnPrimary,
+            disabled: busy,
+            onClick: toggle,
+          }, busy ? L('切换中…', 'Switching…') : on ? L('关闭', 'Turn off') : L('打开', 'Turn on')),
+        ]),
+        h('div', { key: 'd', style: { fontSize: 12, color: C.sub, marginTop: 8, lineHeight: 1.7 } },
+          on
+            ? L('当前走正价资源,额度' + ratio + '。想省额度就切回省钱线路。', 'Currently on standard resources: ' + ratio + '.')
+            : L('当前是省钱线路,按现价计费。少数型号只在火力全开线路提供,调用时会被拦下并提示你打开。', 'On saver mode: current pricing. A few models are only served on Fire mode and will ask you to turn it on.')),
+        h(Notice, { key: 'm', text: msg.text, kind: msg.kind }),
+      ])
+    }
+
     // 兜底清单:站点没下发 models(后台还是旧版)时用它,正常情况下以站点返回为准
     const TIER_MODELS_FALLBACK = {
       entry: [
@@ -363,6 +430,7 @@ window.__ModuleLoader__.load({
         'anthropic/claude-4.8-opus',
         'claude-4.6-opus',
         'anthropic/claude-fable-5.2',
+        'openai/gpt-6.3-astra',
         'openai/gpt-6.2-astra',
       ],
     }
@@ -418,7 +486,7 @@ window.__ModuleLoader__.load({
     const TIER_BRIEF = {
       entry: { zh: 'GPT 6-luna, Claude-haiku-5.5, Gemini 3.5-flash-lite, DeepSeek v4-flash 等 27 个模型', en: 'GPT 6-luna, Claude-haiku-5.5, Gemini 3.5-flash-lite, DeepSeek v4-flash, 27 models' },
       pro: { zh: 'GPT 6-sol, 6.1-sol, 6.1-terra, 6.2-sol, Claude-sonnet-5.5, Gemini-4-carbon + GO 27 个模型,共 55 个模型', en: 'GPT 6-sol, 6.1-sol, 6.1-terra, 6.2-sol, Claude-sonnet-5.5, Gemini-4-carbon + GO 27, 55 total' },
-      ultimate: { zh: 'GPT 6.2-astra, Claude-fable-5.2, 4.8-opus + PLUS 55 个模型,共 64 个模型', en: 'GPT 6.2-astra, Claude-fable-5.2, 4.8-opus + PLUS 55, 64 total' },
+      ultimate: { zh: 'GPT 6.3-astra, 6.2-astra, Claude-fable-5.2, 4.8-opus + PLUS 55 个模型,共 65 个模型', en: 'GPT 6.3-astra, 6.2-astra, Claude-fable-5.2, 4.8-opus + PLUS 55, 65 total' },
     }
 
     /**
@@ -656,6 +724,7 @@ window.__ModuleLoader__.load({
 
       return h('div', { style: S.wrap }, header.concat([
         h(AccountCard, { key: 'acct', data: state, onRefresh: loadStatus, onLogout: async () => { await call('logout'); await loadStatus() } }),
+        h(LineCard, { key: 'line', data: state, onRefresh: loadStatus }),
         h(RechargeCard, { key: 'pay', data: state, quote: quote, topups: topups, models: models, tierModels: tierCounts, onRefresh: loadStatus }),
         h(Notice, { key: 'm', text: msg, kind: 'error' }),
       ]))

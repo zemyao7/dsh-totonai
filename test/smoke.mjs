@@ -358,7 +358,13 @@ async function collect(adapter, options) {
       return jsonResponse(200, { ok: true, msg: '注册成功,请登录' })
     }
     if (entry.url === BASE + '/api/user_info') {
-      return jsonResponse(200, { ok: true, username: 'demo', level: 'pro', expire_ts: 0, allow_models: ['openai/gpt-6-luna'], token_quota: 40_000_000, used_token: 12_000_000, quota_total: 45_000_000, quota_remaining: 25_000_000, bonus_token: 5_000_000, bonus_used: 0, bonus_expire_ts: 0, quota_reset_ts: Math.floor(Date.now() / 1000) - 86400, overflow_used: 123, used_token_month: 2_000_000 })
+      return jsonResponse(200, { ok: true, username: 'demo', level: 'pro', expire_ts: 0, allow_models: ['openai/gpt-6-luna'], token_quota: 40_000_000, used_token: 12_000_000, quota_total: 45_000_000, quota_remaining: 25_000_000, bonus_token: 5_000_000, bonus_used: 0, bonus_expire_ts: 0, quota_reset_ts: Math.floor(Date.now() / 1000) - 86400, overflow_used: 123, used_token_month: 2_000_000, line: 'eco', line_label: '省钱线路', line_default: 'eco', line_ratio_gpt: 2.222, line_ratio_other: 1.818 })
+    }
+    if (entry.url === BASE + '/api/set_line') {
+      const want = JSON.parse(entry.init.body).line
+      if (want === 'full') return jsonResponse(200, { ok: true, line: 'full', label: '火力全开', msg: '已切换火力全开' })
+      if (want === 'eco') return jsonResponse(200, { ok: true, line: 'eco', label: '省钱线路', msg: '已切换省钱线路' })
+      return jsonResponse(400, { ok: false, msg: 'line 取值非法' })
     }
     if (entry.url === BASE + '/api/package_config') {
       return jsonResponse(200, {
@@ -414,6 +420,11 @@ async function collect(adapter, options) {
   assert.equal(status.quota.overdrawn, 123)
   assert.equal(status.quota.resetDays, 29)
   assert.ok(status.qr.wechat.endsWith('/qrcode/wechat'))
+  // 线路字段:账号级开关,面板据此渲染火力全开开关
+  assert.equal(status.line, 'eco')
+  assert.equal(status.lineLabel, '省钱线路')
+  assert.equal(status.lineRatioGpt, 2.222)
+  assert.equal(status.lineRatioOther, 1.818)
 
   // 6.4 报价:透传站点 packages
   const quote = await handlePanelAction(deps, { action: 'quote' })
@@ -434,13 +445,30 @@ async function collect(adapter, options) {
   assert.equal(notifyCall.init.headers.authorization, 'Bearer token-abc')
   assert.equal(JSON.parse(notifyCall.init.body).out_trade_no, 'TTDEMO')
 
-  // 6.6 注册并自动登录;6.7 退出登录
+  // 6.6 火力全开开关:POST /api/set_line 带 Bearer 令牌,回填线路与文案
+  const fire = await handlePanelAction(deps, { action: 'setLine', line: 'full' })
+  assert.equal(fire.ok, true)
+  assert.equal(fire.line, 'full')
+  assert.equal(fire.label, '火力全开')
+  const lineCall = fetchCalls.filter((c) => c.url === BASE + '/api/set_line').pop()
+  assert.equal(lineCall.init.method, 'POST')
+  assert.equal(lineCall.init.headers.authorization, 'Bearer token-abc')
+  assert.equal(JSON.parse(lineCall.init.body).line, 'full')
+  const saver = await handlePanelAction(deps, { action: 'setLine', line: 'eco' })
+  assert.equal(saver.ok, true)
+  assert.equal(saver.line, 'eco')
+  // 非法取值一律按省钱线路处理,不会把用户误开到贵价线路
+  const bogus = await handlePanelAction(deps, { action: 'setLine', line: 'premium' })
+  assert.equal(bogus.ok, true)
+  assert.equal(bogus.line, 'eco')
+
+  // 6.7 注册并自动登录;6.8 退出登录
   const reg = await handlePanelAction(deps, { action: 'register', username: 'newbie_01', password: '123456' })
   assert.equal(reg.ok, false, '模拟接口未返回 token 时注册应报错而不是假装成功')
   const out = await handlePanelAction(deps, { action: 'logout' })
   assert.equal(out.ok, true)
   assert.equal(loggedOut, true)
-  console.log('PASS 6: 设置页面板动作(登录/状态/报价/申报/退出)')
+  console.log('PASS 6: 设置页面板动作(登录/状态/线路开关/报价/申报/退出)')
 }
 
 globalThis.fetch = originalFetch

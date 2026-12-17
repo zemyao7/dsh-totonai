@@ -6,6 +6,7 @@ import type { TokenStore } from './token.js'
 export const PANEL_PATH = '/api-totonai/panel'
 
 const TIER_NAMES: Record<string, string> = { entry: 'Go', pro: 'Plus', ultimate: 'Pro Max' }
+const LINE_NAMES: Record<string, string> = { eco: '省钱线路', full: '火力全开' }
 
 export interface PanelDeps {
   baseURL: string
@@ -36,6 +37,8 @@ export async function handlePanelAction(deps: PanelDeps, body: any): Promise<Pan
         return await doQuote(deps)
       case 'claim':
         return await doClaim(deps, body)
+      case 'setLine':
+        return await doSetLine(deps, body)
       case 'logout':
         await deps.onLogout()
         return { ok: true, msg: '已退出登录' }
@@ -105,6 +108,11 @@ async function doStatus(deps: PanelDeps): Promise<PanelResult> {
     },
     baseURL: deps.baseURL,
     proxy: proxy.active ? proxy.url : '',
+    // 线路:账号级开关,网页侧边栏与第三方客户端共用同一份;ratio 用于面板把"贵价口径"讲清
+    line: String(info.line ?? 'eco') === 'full' ? 'full' : 'eco',
+    lineLabel: String(info.line_label ?? LINE_NAMES[String(info.line ?? 'eco')] ?? '省钱线路'),
+    lineRatioGpt: Number(info.line_ratio_gpt ?? 0),
+    lineRatioOther: Number(info.line_ratio_other ?? 0),
     qr: {
       wechat: `${deps.baseURL}/qrcode/wechat`,
       alipay: `${deps.baseURL}/qrcode/alipay`,
@@ -206,6 +214,29 @@ async function doClaim(deps: PanelDeps, body: any): Promise<PanelResult> {
     timeoutMs: deps.requestTimeoutMs,
   })
   return { ok: !!data?.ok, msg: String(data?.msg ?? ''), out_trade_no: String(body?.out_trade_no ?? '') }
+}
+
+/**
+ * 火力全开开关:开关存账号上(/api/set_line),所以网页端、DSH、其他第三方客户端共用同一份设置。
+ * 打开=走正价资源,额度按贵价口径扣;关掉=省钱线路,按现价计费。
+ */
+async function doSetLine(deps: PanelDeps, body: any): Promise<PanelResult> {
+  const want = String(body?.line ?? '').toLowerCase() === 'full' ? 'full' : 'eco'
+  const token = await deps.tokenStore.ensure()
+  const data = await apiJson(deps.baseURL, '/api/set_line', {
+    method: 'POST',
+    token,
+    body: { line: want },
+    timeoutMs: deps.requestTimeoutMs,
+  })
+  if (!data?.ok) return fail(String(data?.msg ?? '切换线路失败'), 'LINE')
+  const line = String(data.line ?? want) === 'full' ? 'full' : 'eco'
+  return {
+    ok: true,
+    line,
+    label: String(data.label ?? LINE_NAMES[line] ?? line),
+    msg: String(data.msg ?? ''),
+  }
 }
 
 /**
