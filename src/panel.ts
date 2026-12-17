@@ -6,7 +6,7 @@ import type { TokenStore } from './token.js'
 export const PANEL_PATH = '/api-totonai/panel'
 
 const TIER_NAMES: Record<string, string> = { entry: 'Go', pro: 'Plus', ultimate: 'Pro Max' }
-const LINE_NAMES: Record<string, string> = { eco: '省钱线路', full: '火力全开' }
+const LINE_NAMES: Record<string, string> = { eco: '普通火力', full: '火力全开' }
 
 export interface PanelDeps {
   baseURL: string
@@ -110,7 +110,7 @@ async function doStatus(deps: PanelDeps): Promise<PanelResult> {
     proxy: proxy.active ? proxy.url : '',
     // 线路:账号级开关,网页侧边栏与第三方客户端共用同一份
     line: String(info.line ?? 'eco') === 'full' ? 'full' : 'eco',
-    lineLabel: String(info.line_label ?? LINE_NAMES[String(info.line ?? 'eco')] ?? '省钱线路'),
+    lineLabel: String(info.line_label ?? LINE_NAMES[String(info.line ?? 'eco')] ?? '普通火力'),
     lineRatioGpt: Number(info.line_ratio_gpt ?? 0),
     lineRatioOther: Number(info.line_ratio_other ?? 0),
     qr: {
@@ -218,7 +218,7 @@ async function doClaim(deps: PanelDeps, body: any): Promise<PanelResult> {
 
 /**
  * 火力全开开关:开关存账号上(/api/set_line),所以网页端、DSH、其他第三方客户端共用同一份设置。
- * 打开=火力全开,token 消耗更高;关掉=省钱线路,按现价计费。
+ * 打开=火力全开,token 消耗更高;关掉=普通火力,省 token。
  */
 async function doSetLine(deps: PanelDeps, body: any): Promise<PanelResult> {
   const want = String(body?.line ?? '').toLowerCase() === 'full' ? 'full' : 'eco'

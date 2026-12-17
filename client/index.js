@@ -212,7 +212,7 @@ window.__ModuleLoader__.load({
     }
 
     /**
-     * 线路卡片:火力全开 / 省钱线路。
+     * 线路卡片:火力全开 / 普通火力。
      * 开关是账号级的(/api/set_line),网页端侧边栏、DSH、其它第三方客户端共用同一份设置,
      * 所以这里改完,DSH 里直接发消息就生效,不需要重启或改模型配置。
      */
@@ -243,7 +243,7 @@ window.__ModuleLoader__.load({
             setMsg({ text: r.msg || L('切换失败', 'Failed'), kind: 'error' })
             return
           }
-          setMsg({ text: target === 'full' ? L('已打开火力全开,下一条消息就猛猛干活。', 'Fire mode is on.') : L('已切回省钱线路,按现价计费。', 'Back to saver mode.'), kind: 'ok' })
+          setMsg({ text: target === 'full' ? L('已打开火力全开,下一条消息就猛猛干活。', 'Fire mode is on.') : L('已切回普通火力,省 token。', 'Back to saver mode.'), kind: 'ok' })
           await props.onRefresh()
         } catch (e) {
           setMsg({ text: String((e && e.message) || e), kind: 'error' })
@@ -266,8 +266,8 @@ window.__ModuleLoader__.load({
         ]),
         h('div', { key: 'd', style: { fontSize: 12, color: C.sub, marginTop: 8, lineHeight: 1.7 } },
           on
-            ? L('当前火力全开,token 消耗更高。想省额度就切回省钱线路。', 'Fire mode is on: tokens burn faster.')
-            : L('当前是省钱线路,按现价计费。少数型号只在火力全开线路提供,调用时会被拦下并提示你打开。', 'On saver mode: current pricing. A few models are only served on Fire mode and will ask you to turn it on.')),
+            ? L('当前火力全开,token 消耗更高。想省 token 就切回普通火力。', 'Fire mode is on: tokens burn faster.')
+            : L('当前是普通火力,省 token。少数型号只在火力全开线路提供,调用时会被拦下并提示你打开。', 'On saver mode: fewer tokens. A few models are only served on Fire mode and will ask you to turn it on.')),
         h(Notice, { key: 'm', text: msg.text, kind: msg.kind }),
       ])
     }
