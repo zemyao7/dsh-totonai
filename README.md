@@ -1,21 +1,25 @@
 # dsh-totonai
 
-把中转站接进 DeepSeek Harness \ WorkBuddy的插件。
+把中转站接进 DeepSeek Harness \ WorkBuddy 的插件。面板里登录一次，就能在 DSH 里直接选 **GPT / Claude / Gemini / DeepSeek / 豆包 / Grok / GLM** 等 65 个模型，不用改配置、不用自己管 Key。
 
-> 支持 **GPT / Claude / Gemini / DeepSeek / DouBao / Grok / GLM** 等多家主流模型。
-> 不封号、不翻墙、可直充。
+不封号、不翻墙、可直充。
 
-## 计价：官方标价 9 折
+**如果它帮你省了事，点一个 Star 就是最实在的支持：** [github.com/zemyao7/dsh-totonai](https://github.com/zemyao7/dsh-totonai)
+DSH 插件市场的「星数最多」和「近期增长」两个排序都直接读 GitHub 星标，一个 Star 就把它往上顶一格。
 
-额度按**官方标价 9 折**折算：官方价是美元，这里按汇率折成人民币后再打 9 折，同样一次请求比去官方直充便宜约 10%。
+## 装完是什么样
 
-- **输入 / 输出分开计**，输出比输入贵，和官方一致
-- **缓存命中按约 10% 计**，长对话、反复读同一份代码能省很多
-- **超长上下文**（输入 > 272k）部分模型整档 ×2，这也是官方规则
-- 套餐额度 **30 天一个周期**；加油包只加额度、不改模型权限，**90 天有效**
-- 面板里看到的"抵扣额度"就是实际扣费单位，`已用 / 总量` 实时显示，没有隐藏倍率
+**① 在 DSH「插件 → 添加插件」里输入 `dsh-totonai`，装完重启，出现「已安装 / 立即启用」**
 
-Go 27 元 / 1500 万额度、Plus 77 元 / 4000 万、Pro Max 177 元 / 1.1 亿，三档模型权限逐档放开。
+<img src="https://raw.githubusercontent.com/zemyao7/dsh-totonai/main/docs/images/01-installed.png" width="560" alt="安装成功提示">
+
+**② 设置 → ToTonAI 面板登录，新会话的模型选择器里直接出现 65 个模型，按档位标好「顶级 / 强推理」**
+
+<img src="https://raw.githubusercontent.com/zemyao7/dsh-totonai/main/docs/images/02-models.png" width="560" alt="模型列表">
+
+**③ 换一家也一样：Claude、Gemini 各版本都在同一个下拉里，不用切供应商、不用填 Key**
+
+<img src="https://raw.githubusercontent.com/zemyao7/dsh-totonai/main/docs/images/03-model-search.png" width="380" alt="搜索模型">
 
 ## 安装
 
@@ -35,6 +39,17 @@ Go 27 元 / 1500 万额度、Plus 77 元 / 4000 万、Pro Max 177 元 / 1.1 亿�
 3. 最下方点「下载 WorkBuddy 接入包(已含我的 Key)」
 4. 打开 WorkBuddy → 设置 → 模型,就能用
 
+## 计价：官方标价 9 折
+
+额度按**官方标价 9 折**折算：官方价是美元，这里按汇率折成人民币后再打 9 折，同样一次请求比去官方直充便宜约 10%。
+
+- **输入 / 输出分开计**，输出比输入贵，和官方一致
+- **缓存命中按约 10% 计**，长对话、反复读同一份代码能省很多
+- **超长上下文**（输入 > 272k）部分模型整档 ×2，这也是官方规则
+- 套餐额度 **30 天一个周期**；加油包只加额度、不改模型权限，**90 天有效**
+- 面板里看到的"抵扣额度"就是实际扣费单位，`已用 / 总量` 实时显示，没有隐藏倍率
+
+Go 27 元 / 1500 万额度、Plus 77 元 / 4000 万、Pro Max 177 元 / 1.1 亿，三档模型权限逐档放开。
 
 ## 配置
 
@@ -109,7 +124,7 @@ Go 27 元 / 1500 万额度、Plus 77 元 / 4000 万、Pro Max 177 元 / 1.1 亿�
 
 ## 兼容性
 
-- DeepSeek Harness `>=0.2.0-rc.1 <0.3.0`(在 0.2.1-rc.3 验证)
+- DeepSeek Harness `>=0.2.0-rc.1 <0.3.0-0 || >=0.3.0-rc.1 <0.4.0-0`（在 0.2.1-rc.3 验证；0.3.0-rc.x 请装最新版）
 - Node.js `>=22`
 
 ## 说明
