@@ -11,15 +11,15 @@ DSH 插件市场的「星数最多」和「近期增长」两个排序都直接�
 
 **① 在 DSH「插件 → 添加插件」里输入 `dsh-totonai`，装完重启，出现「已安装 / 立即启用」**
 
-<img src="https://raw.githubusercontent.com/zemyao7/dsh-totonai/main/docs/images/01-installed.png" width="560" alt="安装成功提示">
+<img src="docs/images/01-installed.png" width="560" alt="安装成功提示">
 
 **② 设置 → ToTonAI 面板登录，新会话的模型选择器里直接出现 65 个模型，按档位标好「顶级 / 强推理」**
 
-<img src="https://raw.githubusercontent.com/zemyao7/dsh-totonai/main/docs/images/02-models.png" width="560" alt="模型列表">
+<img src="docs/images/02-models.png" width="560" alt="模型列表">
 
 **③ 换一家也一样：Claude、Gemini 各版本都在同一个下拉里，不用切供应商、不用填 Key**
 
-<img src="https://raw.githubusercontent.com/zemyao7/dsh-totonai/main/docs/images/03-model-search.png" width="380" alt="搜索模型">
+<img src="docs/images/03-model-search.png" width="380" alt="搜索模型">
 
 ## 安装
 
