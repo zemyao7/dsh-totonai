@@ -205,7 +205,7 @@ export class TotonAiAdapter extends LlmAdapter {
         /* 非 JSON,原样用 */
       }
       throw new LlmError(
-        `上游拒绝了这次请求:${msg.slice(0, 300)}。请换一个模型重试,或稍后再试。`,
+        `上游拒绝了这次请求:${msg.slice(0, 300)}。请稍后重试。`,
         'BAD_GATEWAY',
         { status: res.status },
       )
@@ -249,7 +249,7 @@ export class TotonAiAdapter extends LlmAdapter {
     }
     if (!res) {
       throw new LlmError(
-        `${lastError?.message ?? '上游失败'} (已自动重试 2 次仍失败:通常是该模型上游资源紧张,请等一分钟再试,或在模型选择器换一个模型)`,
+        `${lastError?.message ?? '上游失败'} (已自动重试 2 次仍失败:上游这会儿不太稳定,请稍后重试)`,
         'BAD_GATEWAY',
         { status: (lastError as any)?.status },
       )
@@ -383,7 +383,7 @@ export class TotonAiAdapter extends LlmAdapter {
     // 收尾:关闭所有未结束的输出块
     if (!textBlock && !reasoningBlock && toolBlocks.size === 0) {
       throw new LlmError(
-        '上游返回了空回复(既没有文字也没有工具调用)。请换一个模型重试,常见原因是该模型在上游渠道异常。',
+        '上游返回了空回复(既没有文字也没有工具调用)。请重试。',
         'BAD_GATEWAY',
         { status: res.status },
       )
