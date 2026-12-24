@@ -30,6 +30,8 @@ const TEXT_MODEL_IDS = [
   'openai/gpt-5-mini',
   'openai/gpt-5',
   // Anthropic
+  'anthropic/claude-opus-5-6',
+  'anthropic/claude-sonnet-5-6',
   'anthropic/claude-opus-5.5',
   'anthropic/claude-sonnet-5.5',
   'anthropic/claude-haiku-5.5',

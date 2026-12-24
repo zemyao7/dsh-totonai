@@ -1,6 +1,6 @@
 # dsh-totonai
 
-把中转站接进 DeepSeek Harness \ WorkBuddy 的插件。面板里登录一次，就能在 DSH 里直接选 **GPT / Claude / Gemini / DeepSeek / 豆包 / Grok / GLM** 等 65 个模型，不用改配置、不用自己管 Key。
+把中转站接进 DeepSeek Harness \ WorkBuddy 的插件。面板里登录一次，就能在 DSH 里直接选 **GPT / Claude / Gemini / DeepSeek / 豆包 / Grok / GLM** 等 67 个模型，不用改配置、不用自己管 Key。
 
 不封号、不翻墙、可直充。
 
@@ -13,7 +13,7 @@ DSH 插件市场的「星数最多」和「近期增长」两个排序都直接�
 
 <img src="docs/images/01-installed.png" width="560" alt="安装成功提示">
 
-**② 设置 → ToTonAI 面板登录，新会话的模型选择器里直接出现 65 个模型，按档位标好「顶级 / 强推理」**
+**② 设置 → ToTonAI 面板登录，新会话的模型选择器里直接出现 67 个模型，按档位标好「顶级 / 强推理」**
 
 <img src="docs/images/02-models.png" width="560" alt="模型列表">
 
