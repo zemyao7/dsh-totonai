@@ -100,6 +100,17 @@ Go 27 元 / 1500 万额度、Plus 77 元 / 4000 万、Pro Max 177 元 / 1.1 亿�
 
 开关保存在账号上,网页端侧边栏、DSH 插件和其它第三方客户端共用同一份设置:这里点开,下一条消息就生效,不需要改配置或重启。少数型号只在火力全开线路提供,在普通火力上调用会被拦下并提示你打开开关。
 
+当前仅在火力全开线路提供的型号(普通火力上调用会返回 403 并提示开开关,不扣额度):
+
+- `google/gemini-4-argon`
+- `google/gemini-3.7-flash`
+- `gemini-3.1-pro-preview`
+- `google/gemini-3.1-flash-lite`
+- `gemini-3.0-flash-preview`
+- `gemini-3-flash-preview`
+
+`google/gemini-4-carbon`、`google/gemini-4-hydrogen` 两条线路都可用。以上清单随站点资源配置变化,以调用时的提示为准。
+
 ## 加油包(只加额度,不加模型权限)
 
 | 档位 | 价格 | 到账抵扣额度 | 有效期 |
