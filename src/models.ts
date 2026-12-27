@@ -57,6 +57,7 @@ const TEXT_MODEL_IDS = [
   'gemini-2.5-flash',
   'gemini-2.5-flash-lite',
   // DeepSeek
+  'deepseek/deepseek-v4.1-flash-1214',
   'deepseek/deepseek-v4-flash',
   'deepseek/deepseek-v4-pro',
   'deepseek/deepseek-v4-flash-20260731',
