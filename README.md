@@ -1,6 +1,6 @@
 # dsh-totonai
 
-把中转站接进 DeepSeek Harness \ WorkBuddy 的插件。面板里登录一次，就能在 DSH 里直接选 **GPT / Claude / Gemini / DeepSeek / 豆包 / Grok / GLM** 等 68 个模型，不用改配置、不用自己管 Key。
+把中转站接进 DeepSeek Harness \ WorkBuddy 的插件。面板里登录一次，就能在 DSH 里直接选 **GPT / Claude / Gemini / DeepSeek / 豆包 / Grok / GLM** 等 67 个模型，不用改配置、不用自己管 Key。
 
 不封号、不翻墙、可直充。
 
@@ -13,7 +13,7 @@ DSH 插件市场的「星数最多」和「近期增长」两个排序都直接�
 
 <img src="docs/images/01-installed.png" width="560" alt="安装成功提示">
 
-**② 设置 → ToTonAI 面板登录，新会话的模型选择器里直接出现 68 个模型，按档位标好「顶级 / 强推理」**
+**② 设置 → ToTonAI 面板登录，新会话的模型选择器里直接出现 67 个模型，按档位标好「顶级 / 强推理」**
 
 <img src="docs/images/02-models.png" width="560" alt="模型列表">
 
@@ -86,7 +86,7 @@ Go 27 元 / 1500 万额度、Plus 77 元 / 4000 万、Pro Max 177 元 / 1.1 亿�
 
 价格与额度实时读取站点配置,以面板显示为准。
 
-**每个档位能用哪些模型**:充值卡片下方用小字标注该档代表模型和包含关系(如 Plus = GO 全部 28 个 + 6-sol / 6.1-sol / 6.1-terra / 6.2-sol / sonnet-5.6 / 4-carbon,共 57 个);完整明细以站点模型选择器为准。站点还没来得及更新时,插件用内置清单兜底。
+**每个档位能用哪些模型**:充值卡片下方用小字标注该档代表模型和包含关系(如 Plus = GO 全部 28 个 + 6-sol / 6.1-sol / 6.1-terra / 6.2-sol / sonnet-5.6 / 4-carbon,共 56 个);完整明细以站点模型选择器为准。站点还没来得及更新时,插件用内置清单兜底。
 
 **额度怎么看**:设置页 ToTonAI 面板的账号卡片里会显示「本周期套餐抵扣额度 已用 x / 套餐额度 y,剩 z」「加油包余额 n 抵扣额度(多少天后到期)」;也可以在对话里说"查一下我还剩多少额度"。
 **额度用完会怎样**:抵扣额度不足以支付单次请求时,站点会直接返回 402「抵扣额度不足」,不会继续扣费。想继续使用可加购加油包。
@@ -103,7 +103,6 @@ Go 27 元 / 1500 万额度、Plus 77 元 / 4000 万、Pro Max 177 元 / 1.1 亿�
 当前仅在火力全开线路提供的型号(普通火力上调用会返回 403 并提示开开关,不扣额度):
 
 - `google/gemini-4-argon`
-- `google/gemini-3.7-flash`
 - `gemini-3.1-pro-preview`
 - `google/gemini-3.1-flash-lite`
 - `gemini-3.0-flash-preview`

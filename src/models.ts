@@ -47,7 +47,6 @@ const TEXT_MODEL_IDS = [
   'google/gemini-4-argon',
   'google/gemini-4-carbon',
   'google/gemini-4-hydrogen',
-  'google/gemini-3.7-flash',
   'google/gemini-3.5-flash',
   'google/gemini-3.5-flash-lite',
   'google/gemini-3.1-flash-lite',
